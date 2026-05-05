@@ -9,7 +9,8 @@ export class PortService {
    * Maps ports to PIDs and attempts to identify known projects.
    */
   public static async getActivePorts(): Promise<PortInfo[]> {
-    return new Promise((resolve, reject) => {
+    return new Promise(async (resolve, reject) => {
+
       const portsMap: Map<number, PortInfo> = new Map()
       const child = spawn('netstat', ['-ano', '-p', 'tcp'], { shell: true })
       let output = ''
@@ -50,7 +51,11 @@ export class PortService {
 
         // Wait for all async IDs to finish including process name lookups
         await Promise.all(portIdentificationPromises)
-        resolve(Array.from(portsMap.values()))
+        const filteredPorts = Array.from(portsMap.values()).filter(
+          (port) => port.projectId // or port.projectName
+        )
+
+        resolve(filteredPorts)
       })
 
       child.on('error', (error: Error) => {
@@ -92,6 +97,39 @@ export class PortService {
       })
 
       child.on('error', () => resolve())
+    })
+  }
+
+  private static async getProcessMap(): Promise<Map<number, string>> {
+    return new Promise((resolve) => {
+      const map = new Map<number, string>()
+      const child = spawn('tasklist', ['/FO', 'CSV', '/NH'], { shell: true })
+
+      let output = ''
+
+      child.stdout?.on('data', (data: Buffer) => {
+        output += data.toString()
+      })
+
+      child.on('close', () => {
+        const lines = output.split('\n')
+
+        for (const line of lines) {
+          const parts = line.trim().split('","')
+          if (parts.length < 2) continue
+
+          const name = parts[0].replace(/"/g, '')
+          const pid = parseInt(parts[1].replace(/"/g, ''))
+
+          if (!isNaN(pid)) {
+            map.set(pid, name)
+          }
+        }
+
+        resolve(map)
+      })
+
+      child.on('error', () => resolve(map))
     })
   }
 }

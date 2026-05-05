@@ -21,9 +21,9 @@ export const ResourcesView: React.FC<ResourcesViewProps> = ({ projects, processS
           <h1 className="text-3xl font-black tracking-tightest">SYSTEM RESOURCES</h1>
           <p className="text-muted-foreground text-sm uppercase tracking-widest font-bold">Process Monitoring Engine</p>
         </div>
-        <div className="flex items-center gap-3 px-4 py-2 rounded-xl bg-primary/5 border border-primary/10">
-          <Activity className="w-4 h-4 text-primary animate-pulse" />
-          <span className="text-[10px] font-black uppercase tracking-widest text-primary">Live Monitoring Active</span>
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border bg-surface">
+          <div className="w-2 h-2 rounded-full bg-primary" />
+          <span className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground mt-[1px]">Live Monitoring</span>
         </div>
       </div>
 
@@ -41,8 +41,8 @@ export const ResourcesView: React.FC<ResourcesViewProps> = ({ projects, processS
               const memory = stats?.memory || 0
 
               return (
-                <Card key={p.id} className="bg-card/40 backdrop-blur-md border-muted/50 overflow-hidden group hover:border-primary/30 transition-all">
-                  <CardHeader className="pb-4 border-b border-muted/30">
+                <Card key={p.id} className="bg-surface border-border overflow-hidden group hover:border-white/20 transition-colors">
+                  <CardHeader className="pb-4 border-b border-border">
                     <div className="flex items-center justify-between mb-1">
                       <CardTitle className="text-sm font-black truncate">{p.name}</CardTitle>
                       <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded bg-primary/10 text-primary">
@@ -64,7 +64,7 @@ export const ResourcesView: React.FC<ResourcesViewProps> = ({ projects, processS
                         </div>
                         <span className="text-xs font-mono font-bold text-blue-400">{cpu.toFixed(1)}%</span>
                       </div>
-                      <Progress value={cpu} className="h-1.5 bg-blue-400/10" indicatorClassName="bg-blue-400 shadow-[0_0_10px_rgba(96,165,250,0.4)]" />
+                      <Progress value={cpu} className="h-1.5 bg-white/5" indicatorClassName="bg-blue-500" />
                     </div>
 
                     {/* Memory Stats */}
@@ -76,11 +76,11 @@ export const ResourcesView: React.FC<ResourcesViewProps> = ({ projects, processS
                         </div>
                         <span className="text-xs font-mono font-bold text-emerald-400">{memory.toFixed(1)} MB</span>
                       </div>
-                      <Progress value={Math.min((memory / 2048) * 100, 100)} className="h-1.5 bg-emerald-400/10" indicatorClassName="bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.4)]" />
+                      <Progress value={Math.min((memory / 2048) * 100, 100)} className="h-1.5 bg-white/5" indicatorClassName="bg-secondary" />
                       <p className="text-[9px] text-white/30 font-mono text-right">Relative to 2GB</p>
                     </div>
 
-                    <div className="pt-2 flex items-center justify-between border-t border-muted/30">
+                    <div className="pt-2 flex items-center justify-between border-t border-border">
                        <div className="flex items-center gap-1.5">
                          <Hash className="w-3 h-3 text-white/30" />
                          <span className="text-[9px] font-mono text-white/30 uppercase">{p.projectType}</span>

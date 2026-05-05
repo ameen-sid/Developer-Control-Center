@@ -222,42 +222,32 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   const isEngine = project.projectType === 'unity' || project.projectType === 'unreal'
 
   return (
-    <Card className="flex flex-col h-full bg-card/50 backdrop-blur-sm border-muted/50 transition-all hover:border-green-500/30 hover:shadow-2xl hover:shadow-green-500/10 group/card">
-      <CardHeader className="flex flex-row items-center justify-between px-8 pt-8 pb-4 space-y-0">
-        <CardTitle className="text-lg font-black tracking-tight truncate max-w-[200px] group-hover/card:text-green-400 transition-colors duration-300" title={project.name}>
+    <Card className="flex flex-col h-full bg-surface border-border transition-colors hover:border-white/20 group/card">
+      <CardHeader className="flex flex-row items-center justify-between px-6 pt-6 pb-4 space-y-0 relative">
+        <CardTitle className="text-lg font-bold tracking-tight truncate max-w-[200px] transition-colors duration-300 pr-4" title={project.name}>
           {project.name}
         </CardTitle>
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/30 border border-white/5 shadow-inner">
-            {isStarting ? (
-              <RefreshCw className="w-3 h-3 text-blue-400 animate-spin" />
-            ) : (
-              <div className={cn(
-                "w-2 h-2 rounded-full",
-                isRunning ? "bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]" :
-                  isError ? "bg-red-500" : "bg-white/20"
-              )} />
-            )}
-            <span className={cn(
-              "text-[9px] font-black uppercase tracking-widest",
-              isRunning ? "text-green-500" :
-                isStarting ? "text-blue-400" :
-                  isError ? "text-red-500" : "text-white/40"
-            )}>
-              {processState.status}
-            </span>
-          </div>
+        <div className="absolute top-6 right-6">
+          {isStarting ? (
+            <RefreshCw className="w-2.5 h-2.5 text-blue-400 animate-spin" />
+          ) : (
+            <div className={cn(
+              "w-2 h-2 rounded-full",
+              isRunning ? "bg-secondary" :
+              isError ? "bg-danger" : "bg-muted"
+            )} title={processState.status} />
+          )}
         </div>
       </CardHeader>
 
-      <CardContent className="flex-1 px-8 py-4">
+      <CardContent className="flex-1 px-6 py-4">
         <div className="space-y-4">
           <div className="group/path cursor-pointer relative overflow-hidden rounded-lg p-2 -mx-2 hover:bg-white/5 transition-colors">
             <div className="flex items-center gap-2 mb-1.5">
-              <Folder className="w-3.5 h-3.5 text-green-400 opacity-80" />
-              <span className="text-[10px] uppercase font-black text-white/50 tracking-wider group-hover/path:text-green-400/70 transition-colors">Storage Path</span>
+              <Folder className="w-3.5 h-3.5 text-muted-foreground" />
+              <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider transition-colors">Path</span>
             </div>
-            <p className="text-xs font-mono text-white/60 truncate group-hover/path:text-green-300 transition-colors">
+            <p className="text-xs font-mono text-muted-foreground truncate transition-colors">
               {project.path}
             </p>
           </div>
@@ -301,12 +291,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           <div className="flex items-center gap-6">
             <div>
               <div className="flex items-center gap-2 mb-1.5">
-                <ProjectTypeIcon type={project.projectType} size={14} className="opacity-60" />
-                <span className="text-[10px] uppercase font-bold text-white/40 tracking-wider">Engine</span>
+                <ProjectTypeIcon type={project.projectType} size={14} className="text-muted-foreground" />
+                <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">Engine</span>
               </div>
               <Badge
                 variant="outline"
-                className="h-6 px-3 bg-white/5 border-white/10 rounded-lg text-[10px] font-bold gap-1.5 flex items-center"
+                className="h-6 px-3 bg-transparent border-border rounded-lg text-[10px] font-medium gap-1.5 flex items-center"
               >
                 <ProjectTypeIcon type={project.projectType} size={10} />
                 <span>{PROJECT_TYPE_LABELS[project.projectType]}</span>
@@ -314,12 +304,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1.5">
-                <FolderOpen className="w-3.5 h-3.5 text-blue-400 opacity-60" />
-                <span className="text-[10px] uppercase font-bold text-white/40 tracking-wider">Size</span>
+                <FolderOpen className="w-3.5 h-3.5 text-muted-foreground" />
+                <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">Size</span>
               </div>
               <Badge
                 variant="outline"
-                className="h-6 px-3 bg-blue-500/10 border-blue-500/20 text-blue-400 rounded-lg text-[10px] font-bold gap-1.5 flex items-center tabular-nums"
+                className="h-6 px-3 bg-transparent border-border text-muted-foreground rounded-lg text-[10px] font-medium gap-1.5 flex items-center tabular-nums"
               >
                 {formatSize(project.size)}
               </Badge>
@@ -332,7 +322,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 </div>
                 <Badge
                   variant="outline"
-                  className="h-6 px-3 bg-orange-500/10 border-orange-500/20 text-orange-400 rounded-lg text-[10px] font-bold"
+                  className="h-6 px-3 bg-transparent border-border text-warning rounded-lg text-[10px] font-medium"
                   title="The project's target engine version differs from the one configured in Settings."
                 >
                   Version Mismatch
@@ -342,10 +332,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             {isRunning && (
               <div className="animate-in fade-in slide-in-from-left-2">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <Activity className="w-3.5 h-3.5 text-green-500 opacity-60" />
-                  <span className="text-[10px] uppercase font-bold text-white/40 tracking-wider">Process ID</span>
+                  <Activity className="w-3.5 h-3.5 text-secondary" />
+                  <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">Process ID</span>
                 </div>
-                <span className="text-[11px] font-mono font-bold text-green-500 tabular-nums">
+                <span className="text-[11px] font-mono font-medium text-secondary tabular-nums">
                   {processState.pid}
                 </span>
               </div>
@@ -354,25 +344,24 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         </div>
       </CardContent>
 
-      <CardFooter className="px-8 pb-8 pt-2 flex gap-1">
+      <CardFooter className="px-6 pb-6 pt-0 flex gap-1">
         {isRunning || isStarting ? (
           <Button
             size="sm"
-            variant="destructive"
-            className="flex-1 h-11 rounded-xl font-bold gap-2 shadow-lg shadow-red-500/10 active:scale-95 transition-transform"
+            className="flex-1 h-10 rounded-lg font-medium gap-2 active:scale-95 transition-transform bg-danger hover:opacity-90 text-white"
             onClick={() => onStop(project.id)}
             disabled={isStarting}
           >
-            <Square className="w-4 h-4 fill-current" />
+            <Square className="w-3.5 h-3.5 fill-current" />
             TERMINATE
           </Button>
         ) : (
           <Button
             size="sm"
-            className="flex-1 h-11 rounded-xl font-bold gap-2 text-white bg-gradient-to-r from-purple-600/90 to-green-600/90 hover:from-purple-500 hover:to-green-500 shadow-lg shadow-green-500/20 active:scale-95 transition-all border border-green-400/30"
+            className="flex-1 h-10 rounded-lg font-medium gap-2 text-white bg-secondary hover:opacity-90 active:scale-95 transition-all border border-transparent"
             onClick={() => onRun(project.id, '', project.path, project.projectType)}
           >
-            <Play className="w-4 h-4 fill-current drop-shadow-md" />
+            <Play className="w-3.5 h-3.5 fill-current" />
             <span className="tracking-wide">INITIALIZE</span>
           </Button>
         )}
@@ -383,11 +372,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         <div className="relative">
           <Button
             variant="outline"
-            className={cn("h-11 px-4 gap-2 rounded-xl transition-all active:scale-95 font-bold shadow-sm", isQuickActionsMenuOpen ? "bg-white/10 border-white/20" : "bg-white/5 border-white/10 hover:bg-white/10")}
+            className={cn("h-10 w-10 p-0 rounded-lg transition-colors active:scale-95 font-medium border-border", isQuickActionsMenuOpen ? "bg-white/10" : "bg-transparent hover:bg-white/5")}
             onClick={() => setIsQuickActionsMenuOpen(!isQuickActionsMenuOpen)}
           >
-            <MoreVertical className="w-4 h-4 opacity-60" />
-            <span className="tracking-wide">ACTIONS</span>
+            <MoreVertical className="w-4 h-4 text-muted-foreground" />
           </Button>
 
           {isQuickActionsMenuOpen && (

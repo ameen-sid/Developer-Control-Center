@@ -175,6 +175,8 @@ const handler = {
     ipcRenderer.invoke('get-active-ports'),
   killProcessByPid: (pid: number): Promise<void> =>
     ipcRenderer.invoke('kill-process-by-pid', pid),
+  focusProject: (port: number): Promise<void> =>
+    ipcRenderer.invoke('focus-project', port),
 
   // ----- IDE Integration ---------------------------------------------------
   ideDetect: (): Promise<IdeInfo[]> =>

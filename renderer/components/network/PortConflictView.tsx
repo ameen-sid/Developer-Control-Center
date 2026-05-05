@@ -47,6 +47,17 @@ export const PortConflictView: React.FC<PortConflictViewProps> = ({ projects }) 
     }
   }
 
+  // Go to the porject window "localhost:[port_number]" 
+  const handleFocusProject = async (port: number) => {
+    try {
+      await window.ipc.focusProject(port)
+    } catch (error) {
+      alert('Failed to focus project.')
+    }
+  }
+  
+  
+
   const filteredPorts = ports.filter(p => 
     p.port.toString().includes(searchTerm) ||
     p.pid.toString().includes(searchTerm) ||
@@ -163,6 +174,7 @@ export const PortConflictView: React.FC<PortConflictViewProps> = ({ projects }) 
                         size="icon" 
                         className="h-9 w-9 rounded-lg hover:bg-primary/20 hover:text-primary transition-all active:scale-95"
                         title="Focus Project"
+                        onClick={() => handleFocusProject(portInfo.port)}
                       >
                         <ExternalLink className="w-4 h-4" />
                       </Button>

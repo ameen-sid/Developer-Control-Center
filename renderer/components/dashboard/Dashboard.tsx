@@ -172,7 +172,7 @@ export const Dashboard: React.FC = () => {
   }
 
   return (
-    <div className="flex h-screen bg-[#050505] text-foreground overflow-hidden">
+    <div className="flex h-screen bg-background text-foreground overflow-hidden">
       <Sidebar currentView={currentView} onViewChange={setCurrentView} />
 
       <div className="flex-1 flex flex-col min-w-0">
@@ -188,7 +188,7 @@ export const Dashboard: React.FC = () => {
             style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
           >
             <WindowControls />
-            <h1 className="text-2xl font-black tracking-tighter uppercase italic opacity-90 ml-3 select-none">
+            <h1 className="text-xl font-bold uppercase opacity-90 ml-3 select-none">
               {currentView === 'projects' ? 'Project HUB' : currentView.toUpperCase()}
             </h1>
           </div>
@@ -203,53 +203,55 @@ export const Dashboard: React.FC = () => {
                 <Button
                   onClick={() => setShowWizard(true)}
                   disabled={loading}
-                  className="h-11 px-6 bg-green-600 hover:bg-green-700 rounded-xl gap-2 font-bold shadow-lg shadow-green-600/20 transition-transform active:scale-95"
+                  variant="outline"
+                  className="h-9 px-4 rounded-lg gap-2 font-medium border-border transition-colors hover:text-foreground hover:bg-white/5 active:scale-95"
                 >
-                  <PlusCircle className="w-5 h-5 font-bold" />
+                  <PlusCircle className="w-4 h-4 font-medium" />
                   NEW
                 </Button>
                 <Button
                   onClick={scan}
                   disabled={loading}
-                  className="h-11 px-6 rounded-xl gap-2 font-bold shadow-lg shadow-primary/10 transition-transform active:scale-95"
+                  variant="outline"
+                  className="h-9 px-4 rounded-lg gap-2 font-medium border-border transition-colors hover:text-foreground hover:bg-white/5 active:scale-95"
                 >
-                  <Folder className="w-5 h-5 font-bold" />
+                  <Folder className="w-4 h-4 font-medium" />
                   IMPORT
                 </Button>
               </>
             )}
             <Button
-              variant="outline"
+              variant="ghost"
               size="icon"
-              className="h-11 w-11 rounded-xl border-white/10 bg-white/5 hover:bg-white/10 transition-all"
+              className="h-9 w-9 rounded-lg hover:bg-white/5 transition-colors"
             >
-              <RefreshCw className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
             </Button>
           </div>
         </header>
 
         {/* Main Content */}
-        <main className="flex-1 overflow-hidden p-8 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent">
+        <main className="flex-1 overflow-hidden p-8 bg-background">
           {renderContent()}
         </main>
 
         {/* Footer / Status Bar */}
-        <footer className="px-10 py-3 border-t border-white/5 bg-black/40 flex items-center justify-between text-[10px] text-muted-foreground uppercase tracking-[0.2em] font-bold">
+        <footer className="px-10 py-3 border-t border-border bg-surface flex items-center justify-between text-[9px] text-muted-foreground uppercase tracking-[0.2em] font-medium opacity-80">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2">
               <span className="opacity-40">Registry</span>
-              <span className="text-foreground">{projects.length} Nodes</span>
+              <span className="opacity-70">{projects.length} Nodes</span>
             </div>
-            <div className="flex items-center gap-2 border-l border-white/10 pl-6">
+            <div className="flex items-center gap-2 border-l border-border pl-6">
               <span className="opacity-40">Active</span>
-              <span className="text-primary">
+              <span className="opacity-70">
                 {Object.values(processStates).filter(s => s.status === 'running').length} Processes
               </span>
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2 text-green-500 bg-green-500/10 px-3 py-1 rounded-full border border-green-500/20">
-              <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+            <div className="flex items-center gap-2 text-secondary px-3 py-1 opacity-70">
+              <div className="w-1.5 h-1.5 rounded-full bg-secondary" />
               Secure
             </div>
           </div>

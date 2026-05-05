@@ -73,11 +73,13 @@ const COMMAND_MAP: Record<ProjectType, string> = {
   electron: 'npm run dev',
   node: 'npm run dev',
   python: 'python main.py',
-  unity: '',   // Handled via settings path
-  unreal: '',   // Handled via settings path
+  unity: '',          // Handled via settings path
+  unreal: '',         // Handled via settings path
   generic: 'npm start',
   nextjs: 'npm run dev',
   react: 'npm run dev',
+  'react-native': 'npx react-native start',
+  flutter: 'flutter run',
 }
 
 // ---------------------------------------------------------------------------
@@ -445,60 +447,53 @@ export class ProcessService {
     this.ensureLogBuffer(pid).clear() // Fresh buffer for this run
 
     if (type === 'unity') {
+      // Unity/Unreal launchers are detached — they exit immediately after
+      // handing off to the real editor process. Attaching an exit handler
+      // here would falsely broadcast status:'stopped' before
+      // detectUnityProcesses() polling picks up the live editor PID.
       child.unref()
     } else {
-      // Stream stdout
       child.stdout?.on('data', (data: Buffer) => {
         this.emitLog(pid, projectId, data.toString(), 'stdout')
       })
 
-      // Stream stderr
       child.stderr?.on('data', (data: Buffer) => {
         this.emitLog(pid, projectId, data.toString(), 'stderr')
       })
+
+      child.on('exit', (code) => {
+        const manualKilled = projectIndex.get(projectId) !== pid
+        const finalStatus = (code === 0 || manualKilled) ? 'stopped' : 'error'
+
+        const exitEntry = registry.get(pid)
+        if (exitEntry) exitEntry.status = finalStatus
+
+        if (!manualKilled) projectIndex.delete(projectId)
+        processHandles.delete(pid)
+
+        const exitStatus: ProcessState = {
+          pid: null,
+          status: finalStatus,
+          error: finalStatus === 'error' ? `Process exited with code ${code}` : undefined,
+        }
+        this.eventEmitter('process-state', { projectId, ...exitStatus })
+        this.emitLog(pid, projectId, `Process exited with code ${code}`, code === 0 ? 'stdout' : 'stderr')
+      })
+
+      child.on('error', (rawErr) => {
+        const err = rawErr as NodeJS.ErrnoException
+        const errorEntry = registry.get(pid)
+        if (errorEntry) errorEntry.status = 'error'
+
+        if (projectIndex.get(projectId) === pid) projectIndex.delete(projectId)
+        processHandles.delete(pid)
+
+        const spawnErr = this.makeSpawnError(projectId, err)
+        console.error(`[ProcessService] Process error for ${projectId} (PID ${pid}):`, err)
+        this.eventEmitter('process-state', { projectId, pid: null, status: 'error', error: spawnErr })
+        this.emitLog(pid, projectId, `Process error [${spawnErr.code}]: ${err.message}`, 'stderr')
+      })
     }
-
-    // Clean exit
-    child.on('exit', (code) => {
-      // If the PID is no longer in projectIndex, it was manually killed/restarted by stopCommand
-      const manualKilled = projectIndex.get(projectId) !== pid
-      const finalStatus = (code === 0 || manualKilled) ? 'stopped' : 'error'
-
-      const exitEntry = registry.get(pid)
-      if (exitEntry) {
-        exitEntry.status = finalStatus
-      }
-
-      if (!manualKilled) {
-        projectIndex.delete(projectId)
-      }
-      processHandles.delete(pid)
-
-      const exitStatus: ProcessState = {
-        pid: null,
-        status: finalStatus,
-        error: finalStatus === 'error' ? `Process exited with code ${code}` : undefined,
-      }
-      this.eventEmitter('process-state', { projectId, ...exitStatus })
-      this.emitLog(pid, projectId, `Process exited with code ${code}`, code === 0 ? 'stdout' : 'stderr')
-    })
-
-    // Spawn-level errors (e.g. ENOENT after spawn returns)
-    child.on('error', (rawErr) => {
-      const err = rawErr as NodeJS.ErrnoException
-      const errorEntry = registry.get(pid)
-      if (errorEntry) errorEntry.status = 'error'
-
-      if (projectIndex.get(projectId) === pid) {
-        projectIndex.delete(projectId)
-      }
-      processHandles.delete(pid)
-
-      const spawnErr = this.makeSpawnError(projectId, err)
-      console.error(`[ProcessService] Process error for ${projectId} (PID ${pid}):`, err)
-      this.eventEmitter('process-state', { projectId, pid: null, status: 'error', error: spawnErr })
-      this.emitLog(pid, projectId, `Process error [${spawnErr.code}]: ${err.message}`, 'stderr')
-    })
 
     this.eventEmitter('process-state', { projectId, pid, status: 'running' })
 

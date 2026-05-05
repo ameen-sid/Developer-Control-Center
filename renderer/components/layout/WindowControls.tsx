@@ -15,7 +15,7 @@ import React from 'react'
 export const WindowControls: React.FC = () => {
   const handleMinimize = () => window.ipc.windowMinimize()
   const handleMaximize = () => window.ipc.windowMaximize()
-  const handleClose    = () => window.ipc.windowClose()
+  const handleClose = () => window.ipc.windowClose()
 
   return (
     <div

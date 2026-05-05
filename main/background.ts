@@ -12,6 +12,7 @@ import { IdeService } from './services/IdeService'
 import { QuickActionService } from './services/QuickActionService'
 import { EngineService } from './services/EngineService'
 import { BuildProfileService } from './services/BuildProfileService'
+import { WindowService } from './services/WindowService'
 import { ProjectType, Settings, StartupProfile, SpawnError, BuildProfile } from '../common/types'
 
 const isProd = process.env.NODE_ENV === 'production'
@@ -322,6 +323,10 @@ ipcMain.handle('get-active-ports', async () => {
 
 ipcMain.handle('kill-process-by-pid', async (_event, pid: number) => {
   return await ProcessService.killProcessByPid(pid)
+})
+
+ipcMain.handle('focus-project', async (_event, port: number) => {
+  return await WindowService.focusWindowByPort(port)
 })
 
 // ---------------------------------------------------------------------------

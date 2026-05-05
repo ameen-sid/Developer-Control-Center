@@ -36,3 +36,9 @@ $ yarn dev (or `npm run dev` or `pnpm run dev`)
 # production build
 $ yarn build (or `npm run build` or `pnpm run build`)
 ```
+
+How to Tag: 
+0) Package.JSON set Version
+1) git tag -a v2.1.1 -m "Release version 2.2.1"
+2) git tag v2.2.1
+3) git push origin v2.2.1

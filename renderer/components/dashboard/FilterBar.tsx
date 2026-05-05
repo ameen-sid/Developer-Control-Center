@@ -52,10 +52,10 @@ function SelectChip<T extends string>({
       type="button"
       onClick={() => onToggle(active ? '' : value)}
       className={cn(
-        'h-7 px-3 rounded-full text-[10px] font-bold uppercase tracking-wider border transition-all flex items-center gap-1.5',
+        'h-6 px-3 rounded-full text-[9px] font-medium uppercase tracking-wider border transition-colors flex items-center gap-1.5',
         active
-          ? 'bg-primary text-primary-foreground border-primary/80 shadow-md shadow-primary/20'
-          : 'bg-white/5 text-white/50 border-white/10 hover:bg-white/10 hover:text-white/80',
+          ? 'bg-primary text-foreground border-transparent'
+          : 'bg-transparent text-muted-foreground border-border hover:bg-white/5 hover:text-foreground',
         className,
       )}
       aria-pressed={active}
@@ -132,13 +132,13 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       {/* ---- Top row: search + toggle ---- */}
       <div className="flex items-center gap-3">
         {/* Search */}
-        <div className="relative flex-1 max-w-xs">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-white/30" />
+        <div className="relative flex-1 max-w-xs bg-surface-raised rounded-lg border border-border">
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
           <Input
             placeholder="Search by name or path…"
             value={filters.search}
             onChange={(e) => setField('search', e.target.value)}
-            className="pl-9 h-9 bg-white/5 border-white/10 rounded-xl text-sm focus:ring-primary/30 focus:bg-white/8 transition-all"
+            className="pl-9 h-9 bg-transparent border-0 rounded-lg text-sm text-foreground focus-visible:ring-0 shadow-none placeholder:text-muted-foreground"
           />
           {filters.search !== '' && (
             <button
@@ -158,8 +158,8 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           size="sm"
           onClick={onToggleExpanded}
           className={cn(
-            'h-9 px-4 rounded-xl gap-2 border-white/10 transition-all',
-            expanded ? 'bg-primary/10 border-primary/40 text-primary' : 'bg-white/5 text-white/50',
+            'h-9 px-4 rounded-lg gap-2 border-border transition-colors bg-surface',
+            expanded ? 'text-primary border-primary' : 'text-muted-foreground hover:text-foreground',
           )}
         >
           <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -195,12 +195,12 @@ export const FilterBar: React.FC<FilterBarProps> = ({
         )}
 
         {/* Sort Toggle */}
-        <div className="flex items-center bg-white/5 rounded-xl border border-white/10 p-0.5 ml-auto">
+        <div className="flex items-center bg-surface rounded-lg border border-border p-0.5 ml-auto">
           <button
             onClick={() => onSortModeChange('lastModified')}
             className={cn(
-              "px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all",
-              sortMode === 'lastModified' ? "bg-primary text-primary-foreground shadow-sm" : "text-white/40 hover:text-white/80"
+              "px-3 py-1 text-[10px] font-medium uppercase tracking-widest transition-colors rounded-md",
+              sortMode === 'lastModified' ? "bg-white/10 text-foreground" : "text-muted-foreground hover:text-foreground bg-transparent"
             )}
           >
             Recent
@@ -208,8 +208,8 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           <button
             onClick={() => onSortModeChange('mostUsed')}
             className={cn(
-              "px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all",
-              sortMode === 'mostUsed' ? "bg-primary text-primary-foreground shadow-sm" : "text-white/40 hover:text-white/80"
+              "px-3 py-1 text-[10px] font-medium uppercase tracking-widest transition-colors rounded-md",
+              sortMode === 'mostUsed' ? "bg-white/10 text-foreground" : "text-muted-foreground hover:text-foreground bg-transparent"
             )}
           >
             Frequent
@@ -221,7 +221,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       {expanded && (
         <div
           className={cn(
-            'p-4 rounded-2xl bg-black/30 border border-white/5 space-y-3',
+            'p-4 rounded-xl bg-surface border border-border space-y-3',
             'animate-in fade-in slide-in-from-top-2 duration-150',
           )}
         >
