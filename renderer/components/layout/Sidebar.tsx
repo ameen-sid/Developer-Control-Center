@@ -1,8 +1,8 @@
-import { LayoutGrid, Activity, Settings, ChevronRight, Hash, Cpu, Zap, Globe } from 'lucide-react'
+import { LayoutGrid, Wrench, Settings, ChevronRight, Hash, Cpu, Zap, Globe } from 'lucide-react'
 import { cn } from '../../lib/utils'
 import Image from 'next/image'
 
-export type ViewType = 'projects' | 'network' | 'settings' | 'resources' | 'ports'
+export type ViewType = 'projects' | 'network' | 'settings' | 'resources' | 'ports' | 'tools'
 
 interface SidebarProps {
   currentView: ViewType
@@ -15,6 +15,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentView, onViewChange }) =
     { id: 'network' as ViewType, label: 'Network', icon: Globe },
     { id: 'ports' as ViewType, label: 'Port Resolver', icon: Zap },
     { id: 'resources' as ViewType, label: 'Resources', icon: Cpu },
+    { id: 'tools' as ViewType, label: 'Tools', icon: Wrench },
     { id: 'settings' as ViewType, label: 'Settings', icon: Settings },
   ]
 

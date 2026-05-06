@@ -14,6 +14,7 @@ import { PortConflictView } from '@/components/network/PortConflictView'
 import { CreateProjectWizard } from '../wizard/CreateProjectWizard'
 import { ProjectFilters, DEFAULT_FILTERS } from '../../lib/filterTypes'
 import { applyFilters } from '../../lib/projectFilters'
+import { ToolsView } from '../tools/ToolsView'
 
 export const Dashboard: React.FC = () => {
   const {
@@ -101,6 +102,10 @@ export const Dashboard: React.FC = () => {
               }
             }}
           />
+        )
+      case 'tools':
+        return (
+          <ToolsView />
         )
 
       default: {
