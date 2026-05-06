@@ -1,0 +1,338 @@
+PS E:\MY_PROJECTS\Developer Control Center> npm run build
+
+> developer-control-center@3.0.0 build
+> nextron build
+
+[nextron] Clearing previous builds
+[nextron] Building renderer process
+  ▲ Next.js 14.2.35
+  - Experiments (use with caution):
+    · esmExternals
+
+ ✓ Linting and checking validity of types
+   Creating an optimized production build ...
+Failed to compile.
+
+static/media/ort.webgpu.bundle.min.e68f96fb.mjs from Terser
+  x 'import.meta' cannot be used outside of module code.
+     ,-[945:1]
+ 945 | });
+ 946 | var Kn, ws, Bf, Mf, $s = G(()=>{
+ 947 |     "use strict";
+ 948 |     ws = (Kn = import.meta.url, async function(e1 = {}) {
+     :                ^^^^^^^^^^^
+ 949 |         var t, n, r = e1, o = new Promise((i, u)=>{
+ 950 |             t = i, n = u;
+ 951 |         }), a = "undefined" == "object", s = typeof WorkerGlobalScope < "u", d = s && self.name?.startsWith("em-pthread");
+     `----
+
+  x 'import.meta' cannot be used outside of module code.
+      ,-[2054:1]
+ 2054 |                 });
+ 2055 |             });
+ 2056 |         function Ho() {
+ 2057 |             var i = new Worker(import.meta.url.startsWith("file:") ? new URL("ort.webgpu.bundle.min.mjs", import.meta.url) : new URL(import.meta.url), {
+      :                                ^^^^^^^^^^^
+ 2058 |                 type: "module",
+ 2059 |                 workerData: "em-pthread",
+ 2060 |                 name: "em-pthread"
+      `----
+
+  x 'import.meta' cannot be used outside of module code.
+      ,-[2054:1]
+ 2054 |                 });
+ 2055 |             });
+ 2056 |         function Ho() {
+ 2057 |             var i = new Worker(import.meta.url.startsWith("file:") ? new URL("ort.webgpu.bundle.min.mjs", import.meta.url) : new URL(import.meta.url), {
+      :                                                                                                           ^^^^^^^^^^^
+ 2058 |                 type: "module",
+ 2059 |                 workerData: "em-pthread",
+ 2060 |                 name: "em-pthread"
+      `----
+
+  x 'import.meta' cannot be used outside of module code.
+      ,-[2054:1]
+ 2054 |                 });
+ 2055 |             });
+ 2056 |         function Ho() {
+ 2057 |             var i = new Worker(import.meta.url.startsWith("file:") ? new URL("ort.webgpu.bundle.min.mjs", import.meta.url) : new URL(import.meta.url), {
+      :                                                                                                                                      ^^^^^^^^^^^
+ 2058 |                 type: "module",
+ 2059 |                 workerData: "em-pthread",
+ 2060 |                 name: "em-pthread"
+      `----
+
+  x 'import.meta' cannot be used outside of module code.
+      ,-[2988:1]
+ 2988 |                     m(i(x, g));
+ 2989 |                 };
+ 2990 |             });
+ 2991 |             Gt ??= r.locateFile ? r.locateFile ? r.locateFile("ort-wasm-simd-threaded.jsep.wasm", b) : b + "ort-wasm-simd-threaded.jsep.wasm" : new URL("ort-wasm-simd-threaded.jsep.wasm", import.meta.url).href;
+      :                                                                                                                                                                                   
+          ^^^^^^^^^^^
+ 2992 |             try {
+ 2993 |                 var c = await async function(m) {
+ 2994 |                     var g = Gt;
+      `----
+
+  x 'import.meta' cannot be used outside of module code.
+      ,-[3495:1]
+ 3495 |     "use strict";
+ 3496 |     xr();
+ 3497 |     Ts = typeof location > "u" ? void 0 : location.origin, Rf = ()=>{
+ 3498 |         if (!!1) return import.meta.url?.startsWith("file:") ? new URL(new URL("ort.webgpu.bundle.min.mjs", import.meta.url).href, Ts).href : import.meta.url;
+      :                         ^^^^^^^^^^^
+ 3499 |     }, Ve = Rf(), Cs = ()=>{
+ 3500 |         if (Ve && !Ve.startsWith("blob:")) return Ve.substring(0, Ve.lastIndexOf("/") + 1);
+ 3501 |     }, jn = (e1, t)=>{
+      `----
+
+  x 'import.meta' cannot be used outside of module code.
+      ,-[3495:1]
+ 3495 |     "use strict";
+ 3496 |     xr();
+ 3497 |     Ts = typeof location > "u" ? void 0 : location.origin, Rf = ()=>{
+ 3498 |         if (!!1) return import.meta.url?.startsWith("file:") ? new URL(new URL("ort.webgpu.bundle.min.mjs", import.meta.url).href, Ts).href : import.meta.url;
+      :                                                                                                             ^^^^^^^^^^^
+ 3499 |     }, Ve = Rf(), Cs = ()=>{
+ 3500 |         if (Ve && !Ve.startsWith("blob:")) return Ve.substring(0, Ve.lastIndexOf("/") + 1);
+ 3501 |     }, jn = (e1, t)=>{
+      `----
+
+  x 'import.meta' cannot be used outside of module code.
+      ,-[3495:1]
+ 3495 |     "use strict";
+ 3496 |     xr();
+ 3497 |     Ts = typeof location > "u" ? void 0 : location.origin, Rf = ()=>{
+ 3498 |         if (!!1) return import.meta.url?.startsWith("file:") ? new URL(new URL("ort.webgpu.bundle.min.mjs", import.meta.url).href, Ts).href : import.meta.url;
+      :                                                                                                                                               ^^^^^^^^^^^
+ 3499 |     }, Ve = Rf(), Cs = ()=>{
+ 3500 |         if (Ve && !Ve.startsWith("blob:")) return Ve.substring(0, Ve.lastIndexOf("/") + 1);
+ 3501 |     }, jn = (e1, t)=>{
+      `----
+
+  x 'import.meta' cannot be used outside of module code.
+       ,-[16305:1]
+ 16305 |                             type: "init-wasm",
+ 16306 |                             in: we
+ 16307 |                         };
+ 16308 |                         !o.in.wasm.wasmPaths && (n || import.meta.url?.startsWith("file:")) && (o.in.wasm.wasmPaths = {
+       :                                                       ^^^^^^^^^^^
+ 16309 |                             wasm: new URL("ort-wasm-simd-threaded.jsep.wasm", import.meta.url).href
+ 16310 |                         }), He.postMessage(o), ln = n;
+ 16311 |                     } catch (o) {
+       `----
+
+  x 'import.meta' cannot be used outside of module code.
+       ,-[16306:1]
+ 16306 |                             in: we
+ 16307 |                         };
+ 16308 |                         !o.in.wasm.wasmPaths && (n || import.meta.url?.startsWith("file:")) && (o.in.wasm.wasmPaths = {
+ 16309 |                             wasm: new URL("ort-wasm-simd-threaded.jsep.wasm", import.meta.url).href
+       :                                                                               ^^^^^^^^^^^
+ 16310 |                         }), He.postMessage(o), ln = n;
+ 16311 |                     } catch (o) {
+ 16312 |                         t(o);
+       `----
+
+  x 'import', and 'export' cannot be used outside of module code
+       ,-[16564:1]
+ 16564 |     value: hs,
+ 16565 |     enumerable: !0
+ 16566 | });
+ 16567 | export { Of as InferenceSession, vr as TRACE, Ne as TRACE_FUNC_BEGIN, Be as TRACE_FUNC_END, qe as Tensor, lT as default, we as env, Ct as registerBackend }; /**
+       : ^^^^^^
+ 16568 |  * @license
+ 16569 |  * Copyright 2021 Google LLC. All Rights Reserved.
+ 16570 |  * Licensed under the Apache License, Version 2.0 (the "License");
+       `----
+
+Caused by:
+    0: failed to parse input file
+    1: Syntax Error
+Error:
+  x 'import.meta' cannot be used outside of module code.
+     ,-[945:1]
+ 945 | });
+ 946 | var Kn, ws, Bf, Mf, $s = G(()=>{
+ 947 |     "use strict";
+ 948 |     ws = (Kn = import.meta.url, async function(e1 = {}) {
+     :                ^^^^^^^^^^^
+ 949 |         var t, n, r = e1, o = new Promise((i, u)=>{
+ 950 |             t = i, n = u;
+ 951 |         }), a = "undefined" == "object", s = typeof WorkerGlobalScope < "u", d = s && self.name?.startsWith("em-pthread");
+     `----
+
+  x 'import.meta' cannot be used outside of module code.
+      ,-[2054:1]
+ 2054 |                 });
+ 2055 |             });
+ 2056 |         function Ho() {
+ 2057 |             var i = new Worker(import.meta.url.startsWith("file:") ? new URL("ort.webgpu.bundle.min.mjs", import.meta.url) : new URL(import.meta.url), {
+      :                                ^^^^^^^^^^^
+ 2058 |                 type: "module",
+ 2059 |                 workerData: "em-pthread",
+ 2060 |                 name: "em-pthread"
+      `----
+
+  x 'import.meta' cannot be used outside of module code.
+      ,-[2054:1]
+ 2054 |                 });
+ 2055 |             });
+ 2056 |         function Ho() {
+ 2057 |             var i = new Worker(import.meta.url.startsWith("file:") ? new URL("ort.webgpu.bundle.min.mjs", import.meta.url) : new URL(import.meta.url), {
+      :                                                                                                           ^^^^^^^^^^^
+ 2058 |                 type: "module",
+ 2059 |                 workerData: "em-pthread",
+ 2060 |                 name: "em-pthread"
+      `----
+
+  x 'import.meta' cannot be used outside of module code.
+      ,-[2054:1]
+ 2054 |                 });
+ 2055 |             });
+ 2056 |         function Ho() {
+ 2057 |             var i = new Worker(import.meta.url.startsWith("file:") ? new URL("ort.webgpu.bundle.min.mjs", import.meta.url) : new URL(import.meta.url), {
+      :                                                                                                                                      ^^^^^^^^^^^
+ 2058 |                 type: "module",
+ 2059 |                 workerData: "em-pthread",
+ 2060 |                 name: "em-pthread"
+      `----
+
+  x 'import.meta' cannot be used outside of module code.
+      ,-[2988:1]
+ 2988 |                     m(i(x, g));
+ 2989 |                 };
+ 2990 |             });
+ 2991 |             Gt ??= r.locateFile ? r.locateFile ? r.locateFile("ort-wasm-simd-threaded.jsep.wasm", b) : b + "ort-wasm-simd-threaded.jsep.wasm" : new URL("ort-wasm-simd-threaded.jsep.wasm", import.meta.url).href;
+      :                                                                                                                                                                                   
+          ^^^^^^^^^^^
+ 2992 |             try {
+ 2993 |                 var c = await async function(m) {
+ 2994 |                     var g = Gt;
+      `----
+
+  x 'import.meta' cannot be used outside of module code.
+      ,-[3495:1]
+ 3495 |     "use strict";
+ 3496 |     xr();
+ 3497 |     Ts = typeof location > "u" ? void 0 : location.origin, Rf = ()=>{
+ 3498 |         if (!!1) return import.meta.url?.startsWith("file:") ? new URL(new URL("ort.webgpu.bundle.min.mjs", import.meta.url).href, Ts).href : import.meta.url;
+      :                         ^^^^^^^^^^^
+ 3499 |     }, Ve = Rf(), Cs = ()=>{
+ 3500 |         if (Ve && !Ve.startsWith("blob:")) return Ve.substring(0, Ve.lastIndexOf("/") + 1);
+ 3501 |     }, jn = (e1, t)=>{
+      `----
+
+  x 'import.meta' cannot be used outside of module code.
+      ,-[3495:1]
+ 3495 |     "use strict";
+ 3496 |     xr();
+ 3497 |     Ts = typeof location > "u" ? void 0 : location.origin, Rf = ()=>{
+ 3498 |         if (!!1) return import.meta.url?.startsWith("file:") ? new URL(new URL("ort.webgpu.bundle.min.mjs", import.meta.url).href, Ts).href : import.meta.url;
+      :                                                                                                             ^^^^^^^^^^^
+ 3499 |     }, Ve = Rf(), Cs = ()=>{
+ 3500 |         if (Ve && !Ve.startsWith("blob:")) return Ve.substring(0, Ve.lastIndexOf("/") + 1);
+ 3501 |     }, jn = (e1, t)=>{
+      `----
+
+  x 'import.meta' cannot be used outside of module code.
+      ,-[3495:1]
+ 3495 |     "use strict";
+ 3496 |     xr();
+ 3497 |     Ts = typeof location > "u" ? void 0 : location.origin, Rf = ()=>{
+ 3498 |         if (!!1) return import.meta.url?.startsWith("file:") ? new URL(new URL("ort.webgpu.bundle.min.mjs", import.meta.url).href, Ts).href : import.meta.url;
+      :                                                                                                                                               ^^^^^^^^^^^
+ 3499 |     }, Ve = Rf(), Cs = ()=>{
+ 3500 |         if (Ve && !Ve.startsWith("blob:")) return Ve.substring(0, Ve.lastIndexOf("/") + 1);
+ 3501 |     }, jn = (e1, t)=>{
+      `----
+
+  x 'import.meta' cannot be used outside of module code.
+       ,-[16305:1]
+ 16305 |                             type: "init-wasm",
+ 16306 |                             in: we
+ 16307 |                         };
+ 16308 |                         !o.in.wasm.wasmPaths && (n || import.meta.url?.startsWith("file:")) && (o.in.wasm.wasmPaths = {
+       :                                                       ^^^^^^^^^^^
+ 16309 |                             wasm: new URL("ort-wasm-simd-threaded.jsep.wasm", import.meta.url).href
+ 16310 |                         }), He.postMessage(o), ln = n;
+ 16311 |                     } catch (o) {
+       `----
+
+  x 'import.meta' cannot be used outside of module code.
+       ,-[16306:1]
+ 16306 |                             in: we
+ 16307 |                         };
+ 16308 |                         !o.in.wasm.wasmPaths && (n || import.meta.url?.startsWith("file:")) && (o.in.wasm.wasmPaths = {
+ 16309 |                             wasm: new URL("ort-wasm-simd-threaded.jsep.wasm", import.meta.url).href
+       :                                                                               ^^^^^^^^^^^
+ 16310 |                         }), He.postMessage(o), ln = n;
+ 16311 |                     } catch (o) {
+ 16312 |                         t(o);
+       `----
+
+  x 'import', and 'export' cannot be used outside of module code
+       ,-[16564:1]
+ 16564 |     value: hs,
+ 16565 |     enumerable: !0
+ 16566 | });
+ 16567 | export { Of as InferenceSession, vr as TRACE, Ne as TRACE_FUNC_BEGIN, Be as TRACE_FUNC_END, qe as Tensor, lT as default, we as env, Ct as registerBackend }; /**
+       : ^^^^^^
+ 16568 |  * @license
+ 16569 |  * Copyright 2021 Google LLC. All Rights Reserved.
+ 16570 |  * Licensed under the Apache License, Version 2.0 (the "License");
+       `----
+
+Caused by:
+    0: failed to parse input file
+    1: Syntax Error
+
+static/media/ort.node.min.2e57df82.mjs from Terser
+  x 'import', and 'export' cannot be used outside of module code
+   ,-[2:1]
+ 2 |  * ONNX Runtime Web v1.21.0
+ 3 |  * Copyright (c) Microsoft Corporation. All rights reserved.
+ 4 |  * Licensed under the MIT License.
+ 5 |  */ import { createRequire } from "module";
+   :     ^^^^^^
+ 6 | const require = createRequire(import.meta.url);
+ 7 | var ue = Object.defineProperty;
+ 8 | var pt = Object.getOwnPropertyDescriptor;
+   `----
+
+Caused by:
+    0: failed to parse input file
+    1: Syntax Error
+Error:
+  x 'import', and 'export' cannot be used outside of module code
+   ,-[2:1]
+ 2 |  * ONNX Runtime Web v1.21.0
+ 3 |  * Copyright (c) Microsoft Corporation. All rights reserved.
+ 4 |  * Licensed under the MIT License.
+ 5 |  */ import { createRequire } from "module";
+   :     ^^^^^^
+ 6 | const require = createRequire(import.meta.url);
+ 7 | var ue = Object.defineProperty;
+ 8 | var pt = Object.getOwnPropertyDescriptor;
+   `----
+
+Caused by:
+    0: failed to parse input file
+    1: Syntax Error
+
+
+> Build failed because of webpack errors
+
+
+Cannot build electron packages:
+Error: Command failed with exit code 1: next build E:\MY_PROJECTS\Developer Control Center\renderer
+
+PS E:\MY_PROJECTS\Developer Control Center>
+
+
+
+
+
+
+

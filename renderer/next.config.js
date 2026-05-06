@@ -6,10 +6,11 @@ module.exports = {
   images: {
     unoptimized: true,
   },
+  transpilePackages: ['@imgly/background-removal', 'onnxruntime-web', '@google/model-viewer', 'upscaler'],
+  experimental: {
+    esmExternals: true,
+  },
   webpack: (config) => {
-    // Allow SVG files imported from JS/TS to become React components via @svgr/webpack.
-    // The issuer regex restricts this only to JS/TS module imports — CSS and other
-    // asset consumers still get the raw URL via the default file-loader.
     config.module.rules.push({
       test: /\.svg$/i,
       issuer: /\.[jt]sx?$/,
@@ -17,7 +18,6 @@ module.exports = {
         {
           loader: '@svgr/webpack',
           options: {
-            // Preserve viewBox for reliable sizing via width/height props
             svgoConfig: {
               plugins: [{ name: 'removeViewBox', active: false }],
             },
@@ -25,6 +25,35 @@ module.exports = {
         },
       ],
     })
+
+    // Fix for 'import.meta' and Node.js modules in browser bundle
+    config.module.rules.push({
+      test: /\.m?js$/,
+      include: /node_modules/,
+      type: 'javascript/auto',
+      resolve: {
+        fullySpecified: false,
+      },
+    })
+
+    // Specifically for onnxruntime-web ESM files
+    config.module.rules.push({
+      test: /\.mjs$/,
+      include: /node_modules\/onnxruntime-web/,
+      type: 'javascript/esm',
+    })
+
+    config.experiments = {
+      ...config.experiments,
+      topLevelAwait: true,
+    }
+
+    // Prevent bundling of Node.js specific modules in the renderer
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      'onnxruntime-node': false,
+    }
+
     return config
   },
 }
