@@ -16,6 +16,7 @@ import { WindowService } from './services/WindowService'
 import { ProjectType, Settings, StartupProfile, SpawnError, BuildProfile } from '../common/types'
 import { TodoService } from './services/TodoService'
 import { TodoTask } from '../renderer/types/todo'
+import { StickyWindowService } from './services/StickyWindowService'
 
 
 const isProd = process.env.NODE_ENV === 'production'
@@ -80,6 +81,9 @@ let splashWindow: BrowserWindow | null = null
     ProcessService.setEventEmitter((channel, data) => {
       mainWindow?.webContents.send(channel, data)
     })
+
+    const preloadPath = path.join(__dirname, 'preload.js')
+    StickyWindowService.init(mainWindow, preloadPath)
   })()
 
 // ---------------------------------------------------------------------------
@@ -91,7 +95,12 @@ app.on('before-quit', () => {
 })
 
 app.on('window-all-closed', () => {
-  app.quit()
+  if (process.platform !== 'darwin') {
+    // Only quit if there are no sticky windows left either
+    if (BrowserWindow.getAllWindows().length === 0) {
+      app.quit()
+    }
+  }
 })
 
 // ---------------------------------------------------------------------------
@@ -256,6 +265,25 @@ ipcMain.handle('get-todos', async () => {
 
 ipcMain.handle('save-todos', async (_event, tasks: TodoTask[]) => {
     TodoService.saveTasks(tasks)
+})
+
+ipcMain.handle('update-todo', async (_event, task: TodoTask) => {
+    TodoService.updateTask(task)
+    // Broadcast to all windows
+    BrowserWindow.getAllWindows().forEach(win => {
+        if (!win.isDestroyed()) {
+            win.webContents.send('todo-updated', task)
+        }
+    })
+})
+
+ipcMain.on('task-updated', (_event, task: TodoTask) => {
+    // Legacy broadcast for other types of updates if needed
+    BrowserWindow.getAllWindows().forEach(win => {
+        if (!win.isDestroyed()) {
+            win.webContents.send('todo-updated', task)
+        }
+    })
 })
 
 // ---------------------------------------------------------------------------

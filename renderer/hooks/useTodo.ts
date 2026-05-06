@@ -6,10 +6,14 @@ export const useTodo = () => {
   const [tasks, setTasks] = useState<TodoTask[]>([])
   const [loading, setLoading] = useState(true)
 
+
   useEffect(() => {
     const loadTasks = async () => {
+      console.log('[useTodo] window.ipc defined:', !!window.ipc)
+      if (!window.ipc) return
       try {
         const storedTasks = await window.ipc.getTodos()
+        console.log('[useTodo] Loaded tasks:', storedTasks?.length || 0)
         setTasks(storedTasks)
       } catch (error) {
         console.error('Failed to load tasks:', error)
@@ -20,7 +24,16 @@ export const useTodo = () => {
     loadTasks()
   }, [])
 
+  useEffect(() => {
+    if (!window.ipc?.onTodoUpdated) return
+    const unsub = window.ipc.onTodoUpdated((updatedTask: TodoTask) => {
+      setTasks(prev => prev.map(t => t.id === updatedTask.id ? updatedTask : t))
+    })
+    return () => unsub?.()
+  }, [])
+
   const saveTasks = useCallback(async (newTasks: TodoTask[]) => {
+    if (!window.ipc) return
     try {
       await window.ipc.saveTodos(newTasks)
       setTasks(newTasks)
@@ -29,7 +42,7 @@ export const useTodo = () => {
     }
   }, [])
 
-  const addTask = useCallback((task: Omit<TodoTask, 'id' | 'createdAt' | 'updatedAt' | 'progress'>) => {
+  const addTask = useCallback(async (task: Omit<TodoTask, 'id' | 'createdAt' | 'updatedAt' | 'progress'>) => {
     const now = Date.now()
     const newTask: TodoTask = {
       ...task,
@@ -42,32 +55,37 @@ export const useTodo = () => {
       notes: task.notes || [],
     }
     const newTasks = [...tasks, newTask]
-    saveTasks(newTasks)
+    await saveTasks(newTasks)
+    return newTask
   }, [tasks, saveTasks])
 
-  const updateTask = useCallback((updatedTask: TodoTask) => {
+  const updateTask = useCallback(async (updatedTask: TodoTask) => {
     const now = Date.now()
-    const newTasks = tasks.map(t => 
-      t.id === updatedTask.id ? { ...updatedTask, updatedAt: now } : t
-    )
-    saveTasks(newTasks)
-  }, [tasks, saveTasks])
+    const finalTask = { ...updatedTask, updatedAt: now }
+    
+    // Optimistic local update
+    setTasks(prev => prev.map(t => t.id === updatedTask.id ? finalTask : t))
+    
+    // Atomic remote update
+    if (window.ipc?.updateTodo) {
+      await window.ipc.updateTodo(finalTask)
+    }
+  }, [])
 
-  const deleteTask = useCallback((taskId: string) => {
+  const deleteTask = useCallback(async (taskId: string) => {
     const newTasks = tasks.filter(t => t.id !== taskId)
-    saveTasks(newTasks)
+    await saveTasks(newTasks)
   }, [tasks, saveTasks])
 
-  const toggleTaskStatus = useCallback((taskId: string) => {
-    const newTasks = tasks.map(t => {
-      if (t.id === taskId) {
-        const newStatus = t.status === 'completed' ? 'pending' : 'completed'
-        return { ...t, status: newStatus as any, updatedAt: Date.now() }
-      }
-      return t
-    })
-    saveTasks(newTasks)
-  }, [tasks, saveTasks])
+  const toggleTaskStatus = useCallback(async (taskId: string) => {
+    const task = tasks.find(t => t.id === taskId)
+    if (!task) return
+
+    const newStatus = task.status === 'completed' ? 'pending' : 'completed'
+    const finalTask = { ...task, status: newStatus as any, updatedAt: Date.now() }
+    
+    await updateTask(finalTask)
+  }, [tasks, updateTask])
 
   return {
     tasks,
@@ -77,6 +95,7 @@ export const useTodo = () => {
     deleteTask,
     toggleTaskStatus,
     refreshTasks: async () => {
+      if (!window.ipc) return
       const storedTasks = await window.ipc.getTodos()
       setTasks(storedTasks)
     }

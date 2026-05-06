@@ -11,7 +11,8 @@ import {
   Trash2,
   ChevronDown,
   ChevronUp,
-  MoreHorizontal
+  MoreHorizontal,
+  ExternalLink
 } from 'lucide-react'
 import { cn } from '../../lib/utils'
 import { Button } from '../ui/button'
@@ -109,12 +110,24 @@ export const TodoItem: React.FC<TodoItemProps> = ({ task, onToggle, onEdit, onDe
               </div>
             </div>
           )}
-          <Button variant="ghost" size="icon" onClick={onEdit} className="h-9 w-9 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity">
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            onClick={(e) => {
+              e.stopPropagation()
+              if (window.ipc?.openSticky) window.ipc.openSticky(task.id)
+            }} 
+            className="h-9 w-9 rounded-xl opacity-100 transition-opacity text-primary hover:bg-primary/10"
+            title="Float as Sticky Note"
+          >
+            <ExternalLink className="w-4 h-4" />
+          </Button>
+          <Button variant="ghost" size="icon" onClick={onEdit} className="h-9 w-9 rounded-xl opacity-100 transition-opacity">
             <Edit3 className="w-4 h-4" />
           </Button>
           <Button variant="ghost" size="icon" onClick={() => {
             if(confirm('Are you sure you want to delete this task?')) onDelete()
-          }} className="h-9 w-9 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity text-destructive hover:bg-destructive/10">
+          }} className="h-9 w-9 rounded-xl opacity-100 transition-opacity text-destructive hover:bg-destructive/10">
             <Trash2 className="w-4 h-4" />
           </Button>
           <Button variant="ghost" size="icon" onClick={() => setIsExpanded(!isExpanded)} className="h-9 w-9 rounded-xl">

@@ -89,6 +89,21 @@ const handler = {
     ipcRenderer.invoke('get-todos'),
   saveTodos: (tasks: TodoTask[]): Promise<void> =>
     ipcRenderer.invoke('save-todos', tasks),
+  updateTodo: (task: TodoTask): Promise<void> =>
+    ipcRenderer.invoke('update-todo', task),
+
+  openSticky: (taskId: string): Promise<void> =>
+    ipcRenderer.invoke('open-sticky', taskId),
+  closeSticky: (taskId: string): Promise<void> =>
+    ipcRenderer.invoke('close-sticky', taskId),
+  taskUpdated: (task: TodoTask): void =>
+    ipcRenderer.send('task-updated', task),
+
+  onTodoUpdated: (callback: (task: TodoTask) => void): (() => void) => {
+    const subscription = (_event: Electron.IpcRendererEvent, data: TodoTask) => callback(data)
+    ipcRenderer.on('todo-updated', subscription)
+    return () => ipcRenderer.removeListener('todo-updated', subscription)
+  },
 
   // ----- Environment Doctor ------------------------------------------------
   doctorCheck: (projectId: string): Promise<DiagnosticResult> =>
