@@ -15,6 +15,8 @@ import { CreateProjectWizard } from '../wizard/CreateProjectWizard'
 import { ProjectFilters, DEFAULT_FILTERS } from '../../lib/filterTypes'
 import { applyFilters } from '../../lib/projectFilters'
 import { ToolsView } from '../tools/ToolsView'
+import { TodoView } from '../todo/TodoView'
+
 
 export const Dashboard: React.FC = () => {
   const {
@@ -106,6 +108,10 @@ export const Dashboard: React.FC = () => {
       case 'tools':
         return (
           <ToolsView />
+        )
+      case 'todo':
+        return (
+          <TodoView />
         )
 
       default: {

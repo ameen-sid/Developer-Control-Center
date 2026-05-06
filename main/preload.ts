@@ -19,6 +19,8 @@ import {
   CleanupResult,
   EnvironmentCheckResult,
 } from '../common/types'
+import { TodoTask } from '../renderer/types/todo'
+
 
 // ---------------------------------------------------------------------------
 // Typed IPC Handler
@@ -81,6 +83,12 @@ const handler = {
     ipcRenderer.invoke('get-settings'),
   saveSettings: (settings: Settings): Promise<void> =>
     ipcRenderer.invoke('save-settings', settings),
+
+  // ----- Todo Management ----------------------------------------------------
+  getTodos: (): Promise<TodoTask[]> =>
+    ipcRenderer.invoke('get-todos'),
+  saveTodos: (tasks: TodoTask[]): Promise<void> =>
+    ipcRenderer.invoke('save-todos', tasks),
 
   // ----- Environment Doctor ------------------------------------------------
   doctorCheck: (projectId: string): Promise<DiagnosticResult> =>

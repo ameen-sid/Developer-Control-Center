@@ -14,6 +14,9 @@ import { EngineService } from './services/EngineService'
 import { BuildProfileService } from './services/BuildProfileService'
 import { WindowService } from './services/WindowService'
 import { ProjectType, Settings, StartupProfile, SpawnError, BuildProfile } from '../common/types'
+import { TodoService } from './services/TodoService'
+import { TodoTask } from '../renderer/types/todo'
+
 
 const isProd = process.env.NODE_ENV === 'production'
 
@@ -241,6 +244,18 @@ ipcMain.handle('get-settings', async () => {
 
 ipcMain.handle('save-settings', async (_event, settings: Settings) => {
   SettingsService.saveSettings(settings)
+})
+
+// ---------------------------------------------------------------------------
+// Todo Management
+// ---------------------------------------------------------------------------
+
+ipcMain.handle('get-todos', async () => {
+    return TodoService.getTasks()
+})
+
+ipcMain.handle('save-todos', async (_event, tasks: TodoTask[]) => {
+    TodoService.saveTasks(tasks)
 })
 
 // ---------------------------------------------------------------------------
