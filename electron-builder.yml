@@ -12,7 +12,7 @@ files:
       - resources/splash.html
 win:
   target:
-    - dir
+    - nsis
     - zip
 publish:
   provider: github
