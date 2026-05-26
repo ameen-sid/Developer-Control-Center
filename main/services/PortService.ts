@@ -52,7 +52,13 @@ export class PortService {
         // Wait for all async IDs to finish including process name lookups
         await Promise.all(portIdentificationPromises)
         const filteredPorts = Array.from(portsMap.values()).filter(
-          (port) => port.projectId // or port.projectName
+          (port) => {
+            if (!port.processName) return false
+            const name = port.processName.toLowerCase()
+            // Filter out common Windows internal background noise to keep the list clean and focused on development
+            const systemNoise = ['svchost.exe', 'lsass.exe', 'spoolsv.exe', 'services.exe', 'wininit.exe', 'system', 'searchhost.exe', 'runtimebroker.exe']
+            return !systemNoise.includes(name)
+          }
         )
 
         resolve(filteredPorts)

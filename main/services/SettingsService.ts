@@ -46,8 +46,46 @@ export class SettingsService {
   private static store = new Store({ schema })
 
   public static getSettings(): Settings {
+    let scanLocations = this.store.get('scanLocations') as string[]
+    
+    // Auto-detect common workspace locations on PC if scanLocations is empty
+    if (!scanLocations || scanLocations.length === 0) {
+      try {
+        const fs = require('fs')
+        const path = require('path')
+        const userProfile = process.env.USERPROFILE || ''
+        const candidatePaths = [
+          path.join(userProfile, 'Desktop', 'Code Playground'),
+          path.join(userProfile, 'Desktop', 'Projects'),
+          path.join(userProfile, 'Desktop'),
+          path.join(userProfile, 'Documents'),
+          path.join(userProfile, 'Code'),
+          path.join(userProfile, 'Projects'),
+          path.join(userProfile, 'Workspace')
+        ]
+        
+        const detected: string[] = []
+        for (const p of candidatePaths) {
+          if (p && fs.existsSync(p)) {
+            detected.push(p)
+            // Limit to at most 3 top-level folders to ensure scanning is rapid and optimized
+            if (detected.length >= 3) break
+          }
+        }
+        
+        if (detected.length > 0) {
+          scanLocations = detected
+          this.store.set('scanLocations', scanLocations)
+        } else {
+          scanLocations = []
+        }
+      } catch (err) {
+        scanLocations = []
+      }
+    }
+
     return {
-      scanLocations: this.store.get('scanLocations') as string[],
+      scanLocations,
       unityPath: this.store.get('unityPath') as string,
       unrealPath: this.store.get('unrealPath') as string,
       customIdes: this.store.get('customIdes') as any[] || [],

@@ -232,9 +232,11 @@ export const Dashboard: React.FC = () => {
               </>
             )}
             <Button
+              onClick={refreshLocations}
               variant="ghost"
               size="icon"
-              className="h-9 w-9 rounded-lg hover:bg-white/5 transition-colors"
+              className="h-9 w-9 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+              title="Reload project list"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
             </Button>

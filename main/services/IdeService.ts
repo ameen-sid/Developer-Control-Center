@@ -6,6 +6,8 @@ export class IdeService {
   private static supportedIdes = [
     { name: 'Visual Studio Code', executables: ['Code.exe', 'Code'] },
     { name: 'VS Code Insiders', executables: ['Code - Insiders.exe', 'code-insiders'] },
+    { name: 'Cursor', executables: ['cursor.exe', 'cursor'] },
+    { name: 'Zed', executables: ['zed.exe', 'zed'] },
     { name: 'Antigravity', executables: ['Antigravity.exe', 'antigravity'] },
     { name: 'WebStorm', executables: ['webstorm64.exe', 'webstorm', 'webstorm.sh'] },
     { name: 'IntelliJ IDEA', executables: ['idea64.exe', 'idea', 'idea.sh'] },
@@ -16,6 +18,39 @@ export class IdeService {
    * Spawns 'where' command to find paths for a given executable name.
    */
   private static async findExecutablePath(executable: string): Promise<string | null> {
+    const isWin = process.platform === 'win32'
+    
+    // Check direct path fallbacks for Windows
+    if (isWin) {
+      const fs = require('fs')
+      const path = require('path')
+      const userProfile = process.env.USERPROFILE || ''
+      const localAppData = process.env.LOCALAPPDATA || ''
+      const programFiles = process.env.ProgramFiles || ''
+
+      const lowerExec = executable.toLowerCase()
+      const fallbacks: string[] = []
+
+      if (lowerExec.includes('cursor')) {
+        fallbacks.push(path.join(localAppData, 'Programs', 'cursor', 'Cursor.exe'))
+        fallbacks.push(path.join(userProfile, 'AppData', 'Local', 'Programs', 'cursor', 'Cursor.exe'))
+      } else if (lowerExec.includes('zed')) {
+        fallbacks.push(path.join(localAppData, 'Programs', 'zed', 'Zed.exe'))
+        fallbacks.push(path.join(userProfile, '.local', 'bin', 'zed.exe'))
+      } else if (lowerExec.includes('antigravity')) {
+        fallbacks.push(path.join(localAppData, 'Programs', 'antigravity', 'Antigravity.exe'))
+        fallbacks.push(path.join(programFiles, 'Antigravity', 'Antigravity.exe'))
+      } else if (lowerExec.includes('code.exe') || lowerExec === 'code') {
+        fallbacks.push(path.join(localAppData, 'Programs', 'Microsoft VS Code', 'Code.exe'))
+      }
+
+      for (const fallbackPath of fallbacks) {
+        if (fs.existsSync(fallbackPath)) {
+          return fallbackPath
+        }
+      }
+    }
+
     return new Promise((resolve) => {
       // Windows 'where' command will output the absolute path(s) to the exec
       const proc = spawn('where', [executable])

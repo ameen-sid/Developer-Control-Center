@@ -5,6 +5,7 @@ import { removeBackground } from '@imgly/background-removal'
 
 export const ImageBackgroundRemover: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
+  const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [resultImage, setResultImage] = useState<string | null>(null)
   const [isProcessing, setIsProcessing] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -19,6 +20,7 @@ export const ImageBackgroundRemover: React.FC = () => {
     if (selectedImage) URL.revokeObjectURL(selectedImage)
     if (resultImage) URL.revokeObjectURL(resultImage)
 
+    setSelectedFile(file)
     setSelectedImage(URL.createObjectURL(file))
     setResultImage(null)
     setError(null)
@@ -26,23 +28,14 @@ export const ImageBackgroundRemover: React.FC = () => {
   }
 
   const handleRemoveBackground = async () => {
-    if (!selectedImage) return
+    if (!selectedFile) return
 
     setIsProcessing(true)
     setError(null)
     setProgress(0)
 
     try {
-      // Create an absolute URL for the assets based on the current window location
-      // This helps Nextron find the local assets when running fully offline
-      let publicPath = window.location.origin + '/imgly/'
-      if (window.location.protocol === 'file:') {
-        // If it's pure file protocol (older nextron / electron), fallback to relative
-        publicPath = './imgly/'
-      }
-
       const config = {
-        publicPath,
         progress: (key: string, current: number, total: number) => {
           if (total > 0) {
             setProgress(Math.round((current / total) * 100))
@@ -50,23 +43,13 @@ export const ImageBackgroundRemover: React.FC = () => {
         }
       }
 
-      const blob = await removeBackground(selectedImage, config)
+      // Pass File directly to bypass CORS/fetch blob URL restrictions inside worker
+      const blob = await removeBackground(selectedFile, config)
       const url = URL.createObjectURL(blob)
       setResultImage(url)
     } catch (err: any) {
       console.error('Error removing background:', err)
-      setError(err.message || 'Failed to remove background. Ensure assets are accessible.')
-      
-      // Fallback: Try without publicPath in case local loading failed (uses CDN, but allows it to work if online)
-      try {
-        console.log("Retrying without local publicPath...")
-        const blob = await removeBackground(selectedImage)
-        const url = URL.createObjectURL(blob)
-        setResultImage(url)
-        setError(null)
-      } catch (fallbackErr: any) {
-        setError('Failed completely: ' + (fallbackErr.message || fallbackErr))
-      }
+      setError(err.message || 'Failed to remove background. Ensure internet connection is active for first-time model loading.')
     } finally {
       setIsProcessing(false)
     }
@@ -75,6 +58,7 @@ export const ImageBackgroundRemover: React.FC = () => {
   const handleClear = () => {
     if (selectedImage) URL.revokeObjectURL(selectedImage)
     if (resultImage) URL.revokeObjectURL(resultImage)
+    setSelectedFile(null)
     setSelectedImage(null)
     setResultImage(null)
     setError(null)

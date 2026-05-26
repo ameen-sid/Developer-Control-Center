@@ -19,7 +19,7 @@ import {
   CleanupResult,
   EnvironmentCheckResult,
 } from '../common/types'
-import { TodoTask } from '../renderer/types/todo'
+import { TodoTask, TodoProject } from '../renderer/types/todo'
 
 
 // ---------------------------------------------------------------------------
@@ -103,6 +103,16 @@ const handler = {
     const subscription = (_event: Electron.IpcRendererEvent, data: TodoTask) => callback(data)
     ipcRenderer.on('todo-updated', subscription)
     return () => ipcRenderer.removeListener('todo-updated', subscription)
+  },
+
+  getTodoProjects: (): Promise<TodoProject[]> =>
+    ipcRenderer.invoke('get-todo-projects'),
+  saveTodoProjects: (projects: TodoProject[]): Promise<void> =>
+    ipcRenderer.invoke('save-todo-projects'),
+  onTodoProjectsUpdated: (callback: (projects: TodoProject[]) => void): (() => void) => {
+    const subscription = (_event: Electron.IpcRendererEvent, data: TodoProject[]) => callback(data)
+    ipcRenderer.on('todo-projects-updated', subscription)
+    return () => ipcRenderer.removeListener('todo-projects-updated', subscription)
   },
 
   // ----- Environment Doctor ------------------------------------------------
@@ -198,6 +208,10 @@ const handler = {
     ipcRenderer.invoke('get-active-ports'),
   killProcessByPid: (pid: number): Promise<void> =>
     ipcRenderer.invoke('kill-process-by-pid', pid),
+  getProcessStats: (pid: number): Promise<ProcessStats> =>
+    ipcRenderer.invoke('get-process-stats', pid),
+  getNetworkInterfaces: (): Promise<{ name: string; address: string; family: string; internal: boolean }[]> =>
+    ipcRenderer.invoke('get-network-interfaces'),
   focusProject: (port: number): Promise<void> =>
     ipcRenderer.invoke('focus-project', port),
 

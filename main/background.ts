@@ -15,7 +15,7 @@ import { BuildProfileService } from './services/BuildProfileService'
 import { WindowService } from './services/WindowService'
 import { ProjectType, Settings, StartupProfile, SpawnError, BuildProfile } from '../common/types'
 import { TodoService } from './services/TodoService'
-import { TodoTask } from '../renderer/types/todo'
+import { TodoTask, TodoProject } from '../renderer/types/todo'
 import { StickyWindowService } from './services/StickyWindowService'
 
 
@@ -286,6 +286,20 @@ ipcMain.on('task-updated', (_event, task: TodoTask) => {
     })
 })
 
+ipcMain.handle('get-todo-projects', async () => {
+    return TodoService.getProjects()
+})
+
+ipcMain.handle('save-todo-projects', async (_event, projects: TodoProject[]) => {
+    TodoService.saveProjects(projects)
+    // Broadcast to all windows
+    BrowserWindow.getAllWindows().forEach(win => {
+        if (!win.isDestroyed()) {
+            win.webContents.send('todo-projects-updated', projects)
+        }
+    })
+})
+
 // ---------------------------------------------------------------------------
 // Doctor
 // ---------------------------------------------------------------------------
@@ -366,6 +380,52 @@ ipcMain.handle('get-active-ports', async () => {
 
 ipcMain.handle('kill-process-by-pid', async (_event, pid: number) => {
   return await ProcessService.killProcessByPid(pid)
+})
+
+ipcMain.handle('get-process-stats', async (_event, pid: number) => {
+  try {
+    const pidusage = require('pidusage')
+    const stats = await pidusage(pid)
+    return {
+      projectId: 'external-' + pid,
+      pid,
+      cpu: stats.cpu,
+      memory: stats.memory / 1024 / 1024, // bytes -> MB
+      timestamp: Date.now()
+    }
+  } catch (error) {
+    return {
+      projectId: 'external-' + pid,
+      pid,
+      cpu: 0,
+      memory: 0,
+      timestamp: Date.now()
+    }
+  }
+})
+
+ipcMain.handle('get-network-interfaces', async () => {
+  try {
+    const os = require('os')
+    const interfaces = os.networkInterfaces()
+    const list: { name: string; address: string; family: string; internal: boolean }[] = []
+    
+    for (const name of Object.keys(interfaces)) {
+      for (const net of interfaces[name] || []) {
+        if (net.family === 'IPv4') {
+          list.push({
+            name,
+            address: net.address,
+            family: net.family,
+            internal: net.internal
+          })
+        }
+      }
+    }
+    return list
+  } catch (err) {
+    return []
+  }
 })
 
 ipcMain.handle('focus-project', async (_event, port: number) => {

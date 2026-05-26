@@ -47,7 +47,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ settings, onSave, on
     <div className="h-full w-full overflow-y-auto pb-32 pr-4 custom-scrollbar">
       <div className="max-w-4xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
         <div className="flex flex-col gap-1">
-          <h2 className="text-3xl font-black tracking-tighter uppercase italic opacity-90">System Orchestration</h2>
+          <h2 className="text-3xl font-black tracking-tighter uppercase italic opacity-90">System Settings</h2>
           <p className="text-muted-foreground text-sm uppercase tracking-[0.2em] font-bold">Preferences & Drive Registry</p>
         </div>
 

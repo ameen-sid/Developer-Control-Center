@@ -8,8 +8,18 @@ export interface SubTask {
   createdAt: number
 }
 
+export interface TodoProject {
+  id: string
+  name: string
+  description: string
+  color?: string
+  createdAt: number
+  updatedAt: number
+}
+
 export interface TodoTask {
   id: string
+  projectId: string // Associated todo project
   title: string
   description: string
   status: TodoStatus
@@ -25,4 +35,5 @@ export interface TodoTask {
 
 export interface TodoData {
   tasks: TodoTask[]
+  projects: TodoProject[]
 }

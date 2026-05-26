@@ -43,7 +43,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentView, onViewChange }) =
               key={item.id}
               onClick={() => onViewChange(item.id)}
               className={cn(
-                "w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium transition-colors group",
+                "w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium transition-colors group cursor-pointer",
                 isActive
                   ? "bg-white/5 border-l-2 border-primary text-foreground"
                   : "text-muted-foreground hover:bg-white/5 hover:text-foreground border-l-2 border-transparent"
@@ -55,7 +55,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentView, onViewChange }) =
           )
         })}
       </nav>
-
+ 
       <div className="p-4 border-t border-border space-y-4">
         <div className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase mb-3 px-1">System Info</div>
         <div className="space-y-2.5 px-1">
@@ -68,7 +68,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentView, onViewChange }) =
           </div>
           <div className="flex justify-between items-center text-xs">
             <span className="text-muted-foreground">Engine</span>
-            <span className="text-foreground font-mono text-[10px]">v1.0.0</span>
+            <span className="text-foreground font-mono text-[10px]">v1.1.0</span>
           </div>
         </div>
       </div>

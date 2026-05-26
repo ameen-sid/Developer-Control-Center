@@ -1,8 +1,12 @@
 import Store from 'electron-store'
-import { TodoTask } from '../../renderer/types/todo'
+import { TodoTask, TodoProject } from '../../renderer/types/todo'
 
 const schema: any = {
   tasks: {
+    type: 'array',
+    default: []
+  },
+  projects: {
     type: 'array',
     default: []
   }
@@ -12,11 +16,12 @@ export class TodoService {
   private static store = new Store({ schema, name: 'todos' })
 
   public static getTasks(): TodoTask[] {
-    return this.store.get('tasks') as TodoTask[]
+    return this.store.get('tasks') as TodoTask[] || []
   }
 
   public static saveTasks(tasks: TodoTask[]): void {
-    this.store.set('tasks', tasks)
+    const sanitized = JSON.parse(JSON.stringify(tasks || []))
+    this.store.set('tasks', sanitized)
   }
 
   public static addTask(task: TodoTask): void {
@@ -37,5 +42,14 @@ export class TodoService {
   public static deleteTask(taskId: string): void {
     const tasks = this.getTasks().filter(t => t.id !== taskId)
     this.saveTasks(tasks)
+  }
+
+  public static getProjects(): TodoProject[] {
+    return this.store.get('projects') as TodoProject[] || []
+  }
+
+  public static saveProjects(projects: TodoProject[]): void {
+    const sanitized = JSON.parse(JSON.stringify(projects || []))
+    this.store.set('projects', sanitized)
   }
 }

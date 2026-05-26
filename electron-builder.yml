@@ -10,6 +10,10 @@ files:
       - package.json
       - app
       - resources/splash.html
+win:
+  target:
+    - dir
+    - zip
 publish:
   provider: github
   owner: shahhussain27
