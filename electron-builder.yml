@@ -16,6 +16,6 @@ win:
     - zip
 publish:
   provider: github
-  owner: shahhussain27
+  owner: ameen-sid
   repo: Developer-Control-Center
   private: true
